@@ -1,0 +1,15 @@
+import type { FaqItem } from "@/components/FAQ";
+import { contact } from "@/config/contact";
+
+export const homeFaqs: FaqItem[] = [
+  { q: "What is Total Tech Net?", a: "Total Tech Net is an independent internet connectivity assistance business operated by Total Tech Guard LLC. We help consumers explore internet service options and navigate relevant inquiries. We are not an internet service provider, and we are not affiliated with any specific provider unless explicitly disclosed." },
+  { q: "Is Total Tech Net an internet service provider?", a: "No. We do not own or operate internet networks, and we do not deliver an internet connection. We are not a telecommunications carrier and we are not the official customer service department of any third-party internet company." },
+  { q: "Which types of internet services can I explore?", a: "You can explore fiber, cable, wireless home internet and general high-speed broadband options. Which ones are actually available depends on your address and on the providers that serve it. Our service pages explain each technology in plain language." },
+  { q: "Can you help me find internet service in my area?", a: "We can help you explore possibilities for your location. Availability, eligibility, plans and pricing are determined by the relevant providers and can change, so nothing we discuss is a guarantee that a particular service is available at your address." },
+  { q: "Do you assist with new internet connections?", a: "Yes. If you are moving or setting up service at a new address, we can talk through your requirements and, where applicable, assist with the next steps in the appropriate provider's enrollment or connection process." },
+  { q: "Can I explore fiber internet options?", a: "Yes. Fiber is one of the connection types we can discuss. Fiber is not available everywhere, so whether it is an option for you depends on whether a provider has built fiber infrastructure at your address." },
+  { q: "Does Total Tech Net provide internet installation?", a: "No. Installation is performed by the provider you choose, or its contractors, unless Total Tech Net has a separate documented arrangement that we disclose to you before you proceed." },
+  { q: "Who provides the actual internet connection?", a: "The internet service provider you select. Your service agreement, billing, installation and technical support are with that provider. Total Tech Net does not provide the connection itself." },
+  { q: "Are internet plans and prices the same everywhere?", a: "No. Plans, speeds, promotions, fees and contract terms differ by provider and by location, and they change over time. We do not guarantee pricing or savings, and you should verify all terms with the provider before enrolling." },
+  { q: "How can I contact Total Tech Net?", a: `The fastest way is to call ${contact.phoneDisplay}. You can also use the form on our Contact page. If you need billing, outage or account help with an existing provider, please contact that provider directly.` },
+];

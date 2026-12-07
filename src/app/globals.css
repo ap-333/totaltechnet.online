@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080d18;
+  --color-bg2: #101827;
+  --color-card: #131e30;
+  --color-line: #26344a;
+  --color-brand: #3485ff;
+  --color-cta: #2563eb;
+  --color-brand-hi: #5a9dff;
+  --color-cyan: #39c6e8;
+  --color-ink: #f5f7fb;
+  --color-mute: #a5b0c0;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 10px 40px -12px rgb(0 0 0 / 0.55);
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }
+
+.container-x { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: 1.25rem; }
+@media (min-width: 640px) { .container-x { padding-inline: 2rem; } }
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(38 52 74 / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(38 52 74 / 0.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.prose-legal h2 { font-size: 1.35rem; font-weight: 700; margin: 2.25rem 0 0.75rem; color: var(--color-ink); }
+.prose-legal h3 { font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--color-ink); }
+.prose-legal p, .prose-legal li { color: var(--color-mute); line-height: 1.75; }
+.prose-legal p { margin: 0.75rem 0; }
+.prose-legal ul { list-style: disc; padding-left: 1.4rem; margin: 0.75rem 0; }
+.prose-legal li { margin: 0.35rem 0; }
+.prose-legal a { color: var(--color-brand-hi); text-decoration: underline; text-underline-offset: 3px; }
+.prose-legal strong { color: var(--color-ink); }
+
+@keyframes pulse-node { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes dash-flow { to { stroke-dashoffset: -48; } }
+.node-pulse { animation: pulse-node 3.2s ease-in-out infinite; }
+.line-flow { stroke-dasharray: 6 10; }
+@media (min-width: 1024px) { .line-flow { animation: dash-flow 2.4s linear infinite; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .node-pulse, .line-flow { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
