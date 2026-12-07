@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   description:
     "Explore internet connectivity options with Total Tech Net. Get independent assistance with fiber, cable, wireless home internet and broadband inquiries.",
   applicationName: brand.name,
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "any" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }] },
   authors: [{ name: brand.legalEntity }],
   openGraph: { siteName: brand.name, type: "website", locale: "en_US", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Total Tech Net — Better Internet. More Choices." }] },
   twitter: { card: "summary_large_image", images: ["/og-image.png"] },
@@ -31,6 +32,9 @@ export const viewport: Viewport = { themeColor: "#080D18", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com; font-src 'self' data:; connect-src 'self' https: ; frame-src https://www.googletagmanager.com https://td.doubleclick.net; base-uri 'self'; object-src 'none'" />
+      </head>
       <body className="min-h-screen">
         <a href="#main" className="sr-only z-[60] rounded-md bg-cta px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
           Skip to main content

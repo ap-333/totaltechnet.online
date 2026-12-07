@@ -7,7 +7,7 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Lucide. Operated by T
 npm install
 cp .env.example .env.local   # fill in what you have
 npm run dev                  # http://localhost:3000
-npm run build && npm start   # production
+npm run build                # static site in ./out
 ```
 
 ## Where things live
@@ -27,11 +27,13 @@ npm run build && npm start   # production
 | `NEXT_PUBLIC_MAILING_ADDRESS` | Optional; shown only if set |
 | Legal review | Have counsel review Privacy Policy/Terms; confirm compensation language in Advertiser Disclosure matches real agreements |
 
-## Deploy (Vercel recommended)
-1. Push to Git, import in Vercel, framework auto-detected.
-2. Add env vars above. 3. Attach domain `totaltechnet.online`.
-Any Node host works: `npm run build && npm start`. (API routes require a Node runtime, so no static export.)
-Sitemap: `/sitemap.xml` · Robots: `/robots.txt` — submit to Search Console.
+## Deploy — GitHub Pages (static export)
+The site is a static export (`output: "export"`) built and published by `.github/workflows/pages.yml` on every push to `main`.
+1. Repo **Settings → Pages → Source: GitHub Actions** (one-time).
+2. Repo **Settings → Secrets and variables → Actions → Variables**: add the `NEXT_PUBLIC_*` values from `.env.example` (all optional).
+3. Custom domain: `public/CNAME` is `totaltechnet.online`. Point DNS to GitHub Pages (apex A records `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`, plus `www` CNAME to `ap-333.github.io`), then tick **Enforce HTTPS**.
+4. Forms: with no server, forms POST from the browser to `NEXT_PUBLIC_FORM_ENDPOINT` (e.g. a Formspree form URL). Unset = forms honestly say nothing was sent.
+Note: GitHub Pages cannot set HTTP response headers, so the CSP is delivered via a `<meta>` tag; HSTS comes from GitHub's "Enforce HTTPS".
 
 ## Image credits (all CC0 / public domain, from Wikimedia Commons)
 In `public/images/`: `datacenter.jpg` (Rsparks3), `house.jpg` (CityLimitsJunction), `install.jpg` (Syced), `switch.jpg` (Profpcde), `tower.jpg` (Wikideas1). Attribution is not required but is listed here for provenance.
@@ -39,8 +41,8 @@ In `public/images/`: `datacenter.jpg` (Rsparks3), `house.jpg` (CityLimitsJunctio
 ## SEO & production checklist (completed)
 - Unique title (<=60 chars) + description per page, canonical, Open Graph + Twitter (static `public/og-image.png`), breadcrumbs, FAQ/Organization/WebSite/Breadcrumb JSON-LD (no ratings/reviews).
 - `sitemap.xml`, `robots.txt` (blocks `/api/`), `manifest.webmanifest`, favicon.ico/svg, apple + 192/512 icons.
-- Security headers: HSTS, CSP (allows Google tag domains only), Permissions-Policy, nosniff, frame protection.
-- Images via `next/image` (AVIF/WebP), `sharp` installed. Lighthouse (local prod build): 99-100 across Performance/Accessibility/Best Practices/SEO on 6 sampled pages.
+- Security: CSP via meta tag (allows Google tag domains), HTTPS enforced by GitHub Pages.
+- Images pre-compressed in `public/images` (static export, `next/image` unoptimized). Lighthouse (local prod build): 99-100 across Performance/Accessibility/Best Practices/SEO on 6 sampled pages.
 - Logo/design source files live in `design/` (not deployed).
 
 ### Do after deploy

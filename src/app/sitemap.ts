@@ -3,6 +3,8 @@ import { brand } from "@/config/brand";
 import { services } from "@/content/services";
 import { legalNav } from "@/config/nav";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-07");
   const core = ["/", "/services/", "/about-us/", "/contact/"];

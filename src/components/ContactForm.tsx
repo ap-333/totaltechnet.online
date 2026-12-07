@@ -6,7 +6,7 @@ import { PhoneLink } from "./PhoneCTA";
 import { trackEvent } from "@/lib/tracking";
 
 export function ContactForm() {
-  const { status, submit } = useFormSubmit("/api/contact", () => trackEvent("contact_form_submit", { form: "contact" }));
+  const { status, submit } = useFormSubmit("contact", () => trackEvent("contact_form_submit", { form: "contact" }));
   return (
     <form onSubmit={submit} className="relative space-y-5 rounded-2xl border border-line bg-card p-6 sm:p-8" noValidate={false}>
       <HoneypotField />

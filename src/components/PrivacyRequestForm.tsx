@@ -4,7 +4,7 @@ import { useFormSubmit } from "./useFormSubmit";
 import { PhoneLink } from "./PhoneCTA";
 
 export function PrivacyRequestForm() {
-  const { status, submit } = useFormSubmit("/api/privacy-request");
+  const { status, submit } = useFormSubmit("privacy_request");
   return (
     <form onSubmit={submit} className="relative not-prose space-y-5 rounded-2xl border border-line bg-card p-6 sm:p-8">
       <HoneypotField />
