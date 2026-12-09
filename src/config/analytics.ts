@@ -1,6 +1,6 @@
 /** Tracking IDs — all optional. Nothing loads without an ID AND visitor consent. */
 export const analytics = {
-  gtmId: process.env.NEXT_PUBLIC_GTM_ID?.trim() || "",
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-WLV3SZH8",
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID?.trim() || "",
   adsId: process.env.NEXT_PUBLIC_GADS_ID?.trim() || "",
   adsCallLabel: process.env.NEXT_PUBLIC_GADS_CALL_LABEL?.trim() || "",
